@@ -1,5 +1,5 @@
-import "./App.css";
-import { Button } from "antd";
+import './App.css'
+import { Button } from 'antd'
 
 function App() {
   return (
@@ -7,7 +7,7 @@ function App() {
       <h1 className="text-4xl font-bold text-white">Hello React + Tailwind</h1>
       <Button type="primary">Hello Ant Design!</Button>
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
