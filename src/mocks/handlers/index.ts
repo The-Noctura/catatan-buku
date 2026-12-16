@@ -1,10 +1,4 @@
-import { http, HttpResponse } from 'msw'
+import { authHandlers } from './auth.handlers'
 
-// handlers = daftar (array) aturan balasan mock
-export const handlers = [
-  // kalau ada get ke alamat berakhiran /uji, balas dengan JSON ini
-  // * = bagian depan alamatnya bebas
-  http.get('*/uji', () => {
-    return HttpResponse.json({ code: 200, status: true, message: 'MSW jalan' })
-  }),
-]
+// handlers = gabungan semua aturan mock, nanti handler buku ditambahkan di sini
+export const handlers = [...authHandlers]
