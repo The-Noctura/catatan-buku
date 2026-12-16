@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 const queryClient = new QueryClient()
 
 // Provider = pembungkus agar semua komponen di dalamnya bisa memakai queryClient
-// childern = isi yang dibungkus
+// children = isi yang dibungkus
 export function QueryProvider({ children }: { children: ReactNode }) {
   return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
 }
