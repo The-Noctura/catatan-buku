@@ -1,18 +1,44 @@
-import { Button, Card, Form, Input, Typography } from 'antd';
+import { Button, Card, Form, Input, Typography, Alert } from 'antd';
 import type { LoginPayload } from '../types/auth.types';
+import { useMutation } from '@tanstack/react-query';
+import axios from 'axios';
+import type { IResponseEntity } from '../../../types/api.types';
+import { login } from '../../../services/auth.service';
+import { useAuthStore } from '../store/auth.store';
 
 export function LoginPage() {
-  // kirim = dijalankan setelah semua isian lolos pemeriksaan
-  // values = isi form, bentuknya LoginPayload
-  const kirim = (values: LoginPayload) => {
-    console.log('Form terkirim untuk', values.email); // password jangan dicetak
-  };
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const setToken = useAuthStore((state) => state.setToken);
+
+  const mutation = useMutation({
+    mutationFn: login, // function yang mengirim request
+    onSuccess: (hasil) => {
+      if (hasil.data) setToken(hasil.data.accessToken); // simpan token
+    },
+  });
+
+  // pesanError = isi message dari response yang gagal
+  let pesanError: string | undefined;
+  if (axios.isAxiosError<IResponseEntity<never>>(mutation.error)) {
+    const message = mutation.error.response?.data?.message;
+    // message bisa array, jadi digabung dengan koma
+    pesanError = Array.isArray(message) ? message.join(', ') : message;
+  }
+
+  {
+    mutation.isError && (
+      <Alert className="mb-4" type="error" title={pesanError ?? 'Terjadi kesalahan'} />
+    );
+  }
+  {
+    accessToken && <Alert className="mb-4" type="success" title="Kamu sudah login" />;
+  }
 
   return (
     <Card className="mx-auto max-w-sm">
       <Typography.Title level={3}>Masuk</Typography.Title>
 
-      <Form<LoginPayload> layout="vertical" onFinish={kirim}>
+      <Form<LoginPayload> layout="vertical" onFinish={(values) => mutation.mutate(values)}>
         <Form.Item
           label="Email"
           name="email"
@@ -29,7 +55,7 @@ export function LoginPage() {
           <Input.Password autoComplete="current-password" />
         </Form.Item>
 
-        <Button type="primary" htmlType="submit" block>
+        <Button type="primary" htmlType="submit" block loading={mutation.isPending}>
           Masuk
         </Button>
       </Form>
