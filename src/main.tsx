@@ -1,8 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
-import App from './App.tsx';
 import { QueryProvider } from './app/providers/QueryProvider.tsx';
+import { RouterProvider } from 'react-router';
+import { router } from './app/router/router';
 
 // Menyalakan mock API
 // async/await = tunggu sampai selesai baru lanjut
@@ -26,7 +27,7 @@ enableMocking().then(() => {
     <StrictMode>
       {/* queryprovider membungkus app agar semua halaman bisa memakai tanstack query */}
       <QueryProvider>
-        <App />
+        <RouterProvider router={router} />
       </QueryProvider>
     </StrictMode>,
   );
