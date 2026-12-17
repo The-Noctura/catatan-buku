@@ -1,4 +1,5 @@
-import { Card, Typography } from 'antd';
+import { Typography } from 'antd';
+import { Outlet } from 'react-router';
 
 // AppLayout = kerangka aplikasi: header dan area konten
 export function AppLayout() {
@@ -15,7 +16,7 @@ export function AppLayout() {
       {/* md:py-10 = jarak lebih lega di layar sedang ke atas (mobile-first) */}
       <main className="mx-auto max-w-3xl px-4 py-6 md:py-10">
         {/* Card = kotak dari Ant Design, isinya masih placeholder */}
-        <Card>Area konten</Card>
+        <Outlet />
       </main>
     </div>
   );
