@@ -35,30 +35,29 @@ export function LoginPage() {
   }
 
   return (
-    <Card className="mx-auto max-w-sm">
-      <Typography.Title level={3}>Masuk</Typography.Title>
-
-      <Form<LoginPayload> layout="vertical" onFinish={(values) => mutation.mutate(values)}>
-        <Form.Item
-          label="Email"
-          name="email"
-          rules={[{ required: true, type: 'email', message: 'Isi email yang valid' }]}
-        >
-          <Input autoComplete="email" />
-        </Form.Item>
-
-        <Form.Item
-          label="Password"
-          name="password"
-          rules={[{ required: true, message: 'Password wajib diisi' }]}
-        >
-          <Input.Password autoComplete="current-password" />
-        </Form.Item>
-
-        <Button type="primary" htmlType="submit" block loading={mutation.isPending}>
-          Masuk
-        </Button>
-      </Form>
-    </Card>
+    <div className="mx-auto max-w-sm">
+      <Card>
+        <Typography.Title level={3}>Masuk</Typography.Title>
+        <Form<LoginPayload> layout="vertical" onFinish={(values) => mutation.mutate(values)}>
+          <Form.Item
+            label="Email"
+            name="email"
+            rules={[{ required: true, type: 'email', message: 'Isi email yang valid' }]}
+          >
+            <Input autoComplete="email" />
+          </Form.Item>
+          <Form.Item
+            label="Password"
+            name="password"
+            rules={[{ required: true, message: 'Password wajib diisi' }]}
+          >
+            <Input.Password autoComplete="current-password" />
+          </Form.Item>
+          <Button type="primary" htmlType="submit" block loading={mutation.isPending}>
+            Masuk
+          </Button>
+        </Form>
+      </Card>
+    </div>
   );
 }
