@@ -1,8 +1,9 @@
+import { Alert, Button, Spin, Typography } from 'antd';
 import { DataGrid, type Column } from 'react-data-grid';
-import type { Book } from '../types/book.types';
-import { useBooks } from '../hooks/useBooks';
-import { Alert, Spin, Button, Typography } from 'antd';
+import 'react-data-grid/lib/styles.css';
 import { useNavigate } from 'react-router';
+import { useBooks } from '../hooks/useBooks';
+import type { Book } from '../types/book.types';
 
 const columns: readonly Column<Book>[] = [
   { key: 'id', name: 'ID', width: 70 },
@@ -29,12 +30,17 @@ export function BookListPage() {
       {isPending && <Spin />}
       {isError && <Alert type="error" title="Gagal memuat daftar buku" />}
       {data && (
-        <DataGrid
-          className="rdg-light"
-          columns={columns}
-          rows={data.data ?? []}
-          getRowKey={(book) => book.id}
-        />
+        <div className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm">
+          <DataGrid
+            className="rdg-light grid-minimal"
+            columns={columns}
+            rows={data.data ?? []}
+            getRowKey={(book) => book.id}
+            rowHeight={48}
+            headerRowHeight={44}
+            style={{ blockSize: ((data.data?.length ?? 0) + 1) * 48 }}
+          />
+        </div>
       )}
     </div>
   );
