@@ -5,6 +5,7 @@ import axios from 'axios';
 import type { IResponseEntity } from '../../../types/api.types';
 import { login } from '../../../services/auth.service';
 import { useAuthStore } from '../store/auth.store';
+import { Navigate } from 'react-router';
 
 export function LoginPage() {
   const accessToken = useAuthStore((state) => state.accessToken);
@@ -30,9 +31,8 @@ export function LoginPage() {
       <Alert className="mb-4" type="error" title={pesanError ?? 'Terjadi kesalahan'} />
     );
   }
-  {
-    accessToken && <Alert className="mb-4" type="success" title="Kamu sudah login" />;
-  }
+
+  if (accessToken) return <Navigate to="/books" replace />;
 
   return (
     <div className="mx-auto max-w-sm">
