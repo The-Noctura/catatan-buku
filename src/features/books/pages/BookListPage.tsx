@@ -4,6 +4,7 @@ import 'react-data-grid/lib/styles.css';
 import { useNavigate } from 'react-router';
 import { useBooks } from '../hooks/useBooks';
 import type { Book } from '../types/book.types';
+import { useState } from 'react';
 
 const columns: readonly Column<Book>[] = [
   { key: 'id', name: 'ID', width: 70 },
@@ -12,9 +13,12 @@ const columns: readonly Column<Book>[] = [
   { key: 'year', name: 'Tahun', width: 90 },
 ];
 
+const LIMIT = 10;
+
 export function BookListPage() {
   const navigate = useNavigate();
-  const { data, isPending, isError } = useBooks(1, 10);
+  const [page, setPage] = useState(1);
+  const { data, isPending, isError } = useBooks(page, LIMIT);
 
   return (
     <div>
@@ -26,6 +30,8 @@ export function BookListPage() {
           Tambah Buku
         </Button>
       </div>
+
+      <Button onClick={() => setPage(2)}>Uji: halaman 2</Button>
 
       {isPending && <Spin />}
       {isError && <Alert type="error" title="Gagal memuat daftar buku" />}
