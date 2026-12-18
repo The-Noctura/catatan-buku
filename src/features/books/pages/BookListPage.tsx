@@ -18,7 +18,8 @@ const LIMIT = 10;
 export function BookListPage() {
   const navigate = useNavigate();
   const [page, setPage] = useState(1);
-  const { data, isPending, isError } = useBooks(page, LIMIT);
+  const { data, isPending, isError, isPlaceholderData } = useBooks(page, LIMIT);
+  const meta = data?.meta;
 
   return (
     <div>
@@ -30,8 +31,6 @@ export function BookListPage() {
           Tambah Buku
         </Button>
       </div>
-
-      <Button onClick={() => setPage(2)}>Uji: halaman 2</Button>
 
       {isPending && <Spin />}
       {isError && <Alert type="error" title="Gagal memuat daftar buku" />}
@@ -46,6 +45,27 @@ export function BookListPage() {
             headerRowHeight={44}
             style={{ blockSize: ((data.data?.length ?? 0) + 1) * 48 }}
           />
+        </div>
+      )}
+      {meta && (
+        <div className="mt-4 flex items-center justify-between gap-4">
+          <Button
+            disabled={meta.page <= 1 || isPlaceholderData}
+            onClick={() => setPage((current) => current - 1)}
+          >
+            Sebelumnya
+          </Button>
+
+          <Typography.Text type="secondary">
+            Halaman {meta.page} dari {meta.totalPages}
+          </Typography.Text>
+
+          <Button
+            disabled={meta.page >= meta.totalPages || isPlaceholderData}
+            onClick={() => setPage((current) => current + 1)}
+          >
+            Berikutnya
+          </Button>
         </div>
       )}
     </div>
