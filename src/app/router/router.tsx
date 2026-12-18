@@ -3,6 +3,7 @@ import { AppLayout } from '../layouts/AppLayout';
 import { LoginPage } from '../../features/auth/pages/LoginPage';
 import { ProtectedRoute } from './ProtectedRoute';
 import { BookListPage } from '../../features/books/pages/BookListPage';
+import { BookCreatePage } from '../../features/books/pages/BookCreatePage';
 
 export const router = createHashRouter([
   {
@@ -13,7 +14,10 @@ export const router = createHashRouter([
       { path: 'login', element: <LoginPage /> },
       {
         element: <ProtectedRoute />,
-        children: [{ path: 'books', element: <BookListPage /> }],
+        children: [
+          { path: 'books', element: <BookListPage /> },
+          { path: 'books/new', element: <BookCreatePage /> },
+        ],
       },
     ],
   },
