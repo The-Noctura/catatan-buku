@@ -1,1 +1,16 @@
 @import 'tailwindcss';
+
+/* Warna latar dan font dasar halaman */
+body {
+  background-color: #f5f5f7;
+  color: #1d1d1f;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Gaya tabel: garis tipis dan header lembut */
+.grid-minimal {
+  --rdg-border-color: #ececf0;
+  --rdg-header-background-color: #fafafa;
+  --rdg-font-size: 14px;
+  border: 0;
+}
