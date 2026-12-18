@@ -4,6 +4,8 @@ import './index.css';
 import { QueryProvider } from './app/providers/QueryProvider.tsx';
 import { RouterProvider } from 'react-router';
 import { router } from './app/router/router';
+import { ConfigProvider } from 'antd';
+import { theme } from './app/theme/theme';
 
 // Menyalakan mock API
 // async/await = tunggu sampai selesai baru lanjut
@@ -26,9 +28,11 @@ enableMocking().then(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       {/* queryprovider membungkus app agar semua halaman bisa memakai tanstack query */}
-      <QueryProvider>
-        <RouterProvider router={router} />
-      </QueryProvider>
+      <ConfigProvider theme={theme}>
+        <QueryProvider>
+          <RouterProvider router={router} />
+        </QueryProvider>
+      </ConfigProvider>
     </StrictMode>,
   );
 });
