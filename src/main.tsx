@@ -4,7 +4,7 @@ import './index.css';
 import { QueryProvider } from './app/providers/QueryProvider.tsx';
 import { RouterProvider } from 'react-router';
 import { router } from './app/router/router';
-import { ConfigProvider } from 'antd';
+import { App as AntApp, ConfigProvider } from 'antd';
 import { theme } from './app/theme/theme';
 
 // Menyalakan mock API
@@ -29,9 +29,11 @@ enableMocking().then(() => {
     <StrictMode>
       {/* queryprovider membungkus app agar semua halaman bisa memakai tanstack query */}
       <ConfigProvider theme={theme}>
-        <QueryProvider>
-          <RouterProvider router={router} />
-        </QueryProvider>
+        <AntApp>
+          <QueryProvider>
+            <RouterProvider router={router} />
+          </QueryProvider>
+        </AntApp>
       </ConfigProvider>
     </StrictMode>,
   );
