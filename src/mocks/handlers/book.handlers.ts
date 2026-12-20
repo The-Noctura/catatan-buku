@@ -1,4 +1,4 @@
-import { http, HttpResponse } from 'msw';
+import { delay, http, HttpResponse } from 'msw';
 import type { IResponseEntity } from '../../types/api.types';
 import type { Book, BookPayLoad } from '../../features/books/types/book.types';
 import { books } from '../data/book';
@@ -62,6 +62,7 @@ export const booksHandlers = [
 
   // Tambah Buku
   http.post<never, BookPayLoad>('*/books', async ({ request }) => {
+    await delay(1000);
     const body = await request.json();
 
     const bukuBaru: Book = { ...body, id: books.length + 1 };
