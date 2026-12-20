@@ -9,6 +9,11 @@ export async function getBooks(page: number, limit: number): Promise<IResponseEn
   return response.data;
 }
 
+export async function getBook(id: number): Promise<IResponseEntity<Book>> {
+  const response = await api.get<IResponseEntity<Book>>(`/books/${id}`);
+  return response.data;
+}
+
 export async function createBook(payload: BookPayLoad): Promise<IResponseEntity<Book>> {
   const response = await api.post<IResponseEntity<Book>>('/books', payload);
   return response.data;
