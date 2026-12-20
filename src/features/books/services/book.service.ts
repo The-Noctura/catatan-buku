@@ -18,3 +18,8 @@ export async function createBook(payload: BookPayLoad): Promise<IResponseEntity<
   const response = await api.post<IResponseEntity<Book>>('/books', payload);
   return response.data;
 }
+
+export async function updateBook(id: number, payload: BookPayLoad): Promise<IResponseEntity<Book>> {
+  const response = await api.put<IResponseEntity<Book>>(`/books/${id}`, payload);
+  return response.data;
+}

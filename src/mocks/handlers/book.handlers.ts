@@ -79,6 +79,7 @@ export const booksHandlers = [
 
   // Ubah buku
   http.put<{ id: string }, BookPayLoad>('*/books/:id', async ({ request, params }) => {
+    await delay(1000);
     const id = Number(params.id);
     const index = books.findIndex((item) => item.id === id);
 
