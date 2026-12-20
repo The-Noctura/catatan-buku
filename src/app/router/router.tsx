@@ -4,6 +4,7 @@ import { LoginPage } from '../../features/auth/pages/LoginPage';
 import { ProtectedRoute } from './ProtectedRoute';
 import { BookListPage } from '../../features/books/pages/BookListPage';
 import { BookCreatePage } from '../../features/books/pages/BookCreatePage';
+import { BookEditPage } from '../../features/books/pages/BookEditPage';
 
 export const router = createHashRouter([
   {
@@ -17,6 +18,7 @@ export const router = createHashRouter([
         children: [
           { path: 'books', element: <BookListPage /> },
           { path: 'books/new', element: <BookCreatePage /> },
+          { path: 'books/:id/edit', element: <BookEditPage /> },
         ],
       },
     ],

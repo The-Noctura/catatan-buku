@@ -1,7 +1,7 @@
 import { Alert, Button, Spin, Typography } from 'antd';
 import { DataGrid, type Column } from 'react-data-grid';
 import 'react-data-grid/lib/styles.css';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useBooks } from '../hooks/useBooks';
 import type { Book } from '../types/book.types';
 import { useState } from 'react';
@@ -11,6 +11,16 @@ const columns: readonly Column<Book>[] = [
   { key: 'title', name: 'Judul' },
   { key: 'author', name: 'Penulis' },
   { key: 'year', name: 'Tahun', width: 90 },
+  {
+    key: 'actions',
+    name: 'Aksi',
+    width: 80,
+    renderCell: ({ row }) => (
+      <Link to={`/books/${row.id}/edit`} className="font-medium text-[#0071e3]">
+        Ubah
+      </Link>
+    ),
+  },
 ];
 
 const LIMIT = 10;
