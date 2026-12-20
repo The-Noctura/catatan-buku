@@ -1,8 +1,8 @@
-import { Alert, App, Card, Typography } from 'antd';
+import { App, Card, Typography } from 'antd';
 import { useNavigate } from 'react-router';
-import { getErrorMessage } from '../../../services/http/getErrorMessage';
 import { BookForm } from '../components/BookForm';
 import { useCreateBook } from '../hooks/useCreateBook';
+import { ErrorAlert } from '../../../components/ErrorAlert';
 
 export function BookCreatePage() {
   const navigate = useNavigate();
@@ -16,9 +16,7 @@ export function BookCreatePage() {
           Tambah Buku
         </Typography.Title>
 
-        {mutation.isError && (
-          <Alert className="mb-4" type="error" title={getErrorMessage(mutation.error)} />
-        )}
+        <ErrorAlert error={mutation.error} />
 
         <BookForm
           submitLabel="Simpan"

@@ -1,10 +1,11 @@
-import { Alert, Button, Spin, Typography } from 'antd';
+import { Button, Spin, Typography } from 'antd';
 import { DataGrid, type Column } from 'react-data-grid';
 import 'react-data-grid/lib/styles.css';
 import { Link, useNavigate } from 'react-router';
 import { useBooks } from '../hooks/useBooks';
 import type { Book } from '../types/book.types';
 import { useState } from 'react';
+import { ErrorAlert } from '../../../components/ErrorAlert';
 
 const columns: readonly Column<Book>[] = [
   { key: 'id', name: 'ID', width: 70 },
@@ -28,7 +29,7 @@ const LIMIT = 10;
 export function BookListPage() {
   const navigate = useNavigate();
   const [page, setPage] = useState(1);
-  const { data, isPending, isError, isPlaceholderData } = useBooks(page, LIMIT);
+  const { data, isPending, error, isPlaceholderData } = useBooks(page, LIMIT);
   const meta = data?.meta;
 
   return (
@@ -43,7 +44,7 @@ export function BookListPage() {
       </div>
 
       {isPending && <Spin />}
-      {isError && <Alert type="error" title="Gagal memuat daftar buku" />}
+      <ErrorAlert error={error} />
       {data && (
         <div className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm">
           <DataGrid
