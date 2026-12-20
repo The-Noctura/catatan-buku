@@ -14,3 +14,8 @@ body {
   --rdg-font-size: 14px;
   border: 0;
 }
+
+/* Memberi ruang di bawah pesan error form, supaya tidak menempel ke field berikutnya */
+.ant-form-item .ant-form-item-explain {
+  padding-bottom: 14px;
+}
