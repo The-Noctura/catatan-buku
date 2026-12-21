@@ -1,5 +1,6 @@
 import { delay, http, HttpResponse } from 'msw';
 import type { IResponseEntity } from '../../types/api.types';
+import { forcedErrorResponse } from '../demo/forcedError';
 import type { LoginData, LoginPayload } from '../../features/auth/types/auth.types';
 
 // akun karangan untuk latihan, ganti kalau akun uji dari lead sudah ada
@@ -10,6 +11,10 @@ export const authHandlers = [
   // <never, LoginPayLoad> = tidak ada parameter di alamat, isi body berbentuk LoginPayLoad
   http.post<never, LoginPayload>('*/auth/login', async ({ request }) => {
     await delay(1000);
+
+    const gagalDemo = forcedErrorResponse();
+    if (gagalDemo) return gagalDemo;
+
     // request.json() = membaca body yang dikirim
     const { email, password } = await request.json();
 

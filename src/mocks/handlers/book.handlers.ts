@@ -1,15 +1,20 @@
 import { delay, http, HttpResponse } from 'msw';
 import type { IResponseEntity } from '../../types/api.types';
 import type { Book, BookPayLoad } from '../../features/books/types/book.types';
+import { forcedErrorResponse } from '../demo/forcedError';
 import { books } from '../data/book';
 
 export const booksHandlers = [
   // http.get = aturaan untuk mengambil daftar buku
   // daftar buku per halaman
-  http.get('*/books', ({ request }) => {
+  http.get('*/books', async ({ request }) => {
+    await delay(600);
+
+    const gagalDemo = forcedErrorResponse();
+    if (gagalDemo) return gagalDemo;
+
     // searchParams = isi alamat setelah tanda ?, misalnya ?page=2&limit=10
     const params = new URL(request.url).searchParams;
-
     const page = Math.max(1, Number(params.get('page')) || 1);
     const limit = Math.max(1, Number(params.get('limit')) || 10);
 
@@ -33,7 +38,12 @@ export const booksHandlers = [
   }),
 
   // detail satu buku
-  http.get('*/books/:id', ({ params }) => {
+  http.get('*/books/:id', async ({ params }) => {
+    await delay(300);
+
+    const gagalDemo = forcedErrorResponse();
+    if (gagalDemo) return gagalDemo;
+
     // params.id = teks dari alamat diubah ke angka agar bisa dibandingkan
     const id = Number(params.id);
 
@@ -63,6 +73,10 @@ export const booksHandlers = [
   // Tambah Buku
   http.post<never, BookPayLoad>('*/books', async ({ request }) => {
     await delay(1000);
+
+    const gagalDemo = forcedErrorResponse();
+    if (gagalDemo) return gagalDemo;
+
     const body = await request.json();
 
     const bukuBaru: Book = { ...body, id: books.length + 1 };
@@ -80,6 +94,10 @@ export const booksHandlers = [
   // Ubah buku
   http.put<{ id: string }, BookPayLoad>('*/books/:id', async ({ request, params }) => {
     await delay(1000);
+
+    const gagalDemo = forcedErrorResponse();
+    if (gagalDemo) return gagalDemo;
+
     const id = Number(params.id);
     const index = books.findIndex((item) => item.id === id);
 

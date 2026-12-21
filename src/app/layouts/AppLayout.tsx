@@ -1,5 +1,6 @@
 import { Typography } from 'antd';
 import { Outlet } from 'react-router';
+import { DemoPanel } from '../../dev/DemoPanel';
 
 export function AppLayout() {
   return (
@@ -15,6 +16,8 @@ export function AppLayout() {
       <main className="mx-auto max-w-3xl px-4 py-8 md:py-12">
         <Outlet />
       </main>
+
+      {import.meta.env.DEV && <DemoPanel />}
     </div>
   );
 }
