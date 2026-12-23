@@ -1,0 +1,27 @@
+import type { Book } from '../../features/books/types/book.types';
+
+export const books: Book[] = [
+  { id: 1, title: 'Laskar Pelangi', author: 'Andrea Hirata', year: 2005 },
+  { id: 2, title: 'Bumi Manusia', author: 'Pramoedya Ananta Toer', year: 1980 },
+  { id: 3, title: 'Negeri 5 Menara', author: 'Ahmad Fuadi', year: 2009 },
+  { id: 4, title: 'Dilan: Dia adalah Dilanku Tahun 1990', author: 'Pidi Baiq', year: 2014 },
+  { id: 5, title: 'Perahu Kertas', author: 'Dee Lestari', year: 2009 },
+  { id: 6, title: 'Cantik Itu Luka', author: 'Eka Kurniawan', year: 2002 },
+  { id: 7, title: 'Ronggeng Dukuh Paruk', author: 'Ahmad Tohari', year: 1982 },
+  { id: 8, title: 'Ayah', author: 'Andrea Hirata', year: 2015 },
+  { id: 9, title: 'Pulang', author: 'Tere Liye', year: 2015 },
+  { id: 10, title: 'Hujan', author: 'Tere Liye', year: 2016 },
+  { id: 11, title: 'Sang Pemimpi', author: 'Andrea Hirata', year: 2006 },
+  { id: 12, title: 'Edensor', author: 'Andrea Hirata', year: 2007 },
+  { id: 13, title: 'Supernova', author: 'Dee Lestari', year: 2001 },
+  { id: 14, title: 'Filosofi Teras', author: 'Henry Manampiring', year: 2018 },
+  { id: 15, title: 'Laut Bercerita', author: 'Leila S. Chudori', year: 2017 },
+  { id: 16, title: 'Saman', author: 'Ayu Utami', year: 1998 },
+  { id: 17, title: 'Janji', author: 'Tere Liye', year: 2021 },
+  { id: 18, title: 'Critical Eleven', author: 'Ika Natassa', year: 2015 },
+  { id: 19, title: 'The Hobbit', author: 'J. R. R. Tolkien', year: 1937 },
+  { id: 20, title: 'The Alchemist', author: 'Paulo Coelho', year: 1988 },
+  { id: 21, title: 'To Kill a Mockingbird', author: 'Harper Lee', year: 1960 },
+  { id: 22, title: 'Norwegian Wood', author: 'Haruki Murakami', year: 1987 },
+  { id: 23, title: 'Pride and Prejudice', author: 'Jane Austen', year: 1813 },
+];
